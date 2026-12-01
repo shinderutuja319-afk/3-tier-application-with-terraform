@@ -17,3 +17,19 @@ variable "availability_zone" {
   description = "Availability Zone for the public subnet"
   type        = string
 }
+
+variable "public_subnet_2_cidr" {
+  type = string
+}
+
+variable "private_subnet_1_cidr" {
+  type = string
+}
+
+variable "private_subnet_2_cidr" {
+  type = string
+}
+
+variable "availability_zone_2" {
+  type = string
+}

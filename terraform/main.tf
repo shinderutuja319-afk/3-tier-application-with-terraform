@@ -1,10 +1,14 @@
 module "vpc" {
   source = "./modules/vpc"
 
-  project_name       = var.project_name
-  vpc_cidr           = var.vpc_cidr
-  public_subnet_cidr = var.public_subnet_cidr
-  availability_zone  = var.availability_zone
+  project_name          = var.project_name
+  vpc_cidr              = var.vpc_cidr
+  public_subnet_cidr    = var.public_subnet_cidr
+  availability_zone     = var.availability_zone
+  public_subnet_2_cidr  = var.public_subnet_2_cidr
+  private_subnet_1_cidr = var.private_subnet_1_cidr
+  private_subnet_2_cidr = var.private_subnet_2_cidr
+  availability_zone_2   = var.availability_zone_2
 }
 
 module "security_groups" {
@@ -23,5 +27,4 @@ module "ec2" {
   security_group_id = module.security_groups.web_security_group_id
   instance_type     = "t3.micro"
 }
-
 

@@ -1,3 +1,4 @@
+
 resource "aws_security_group" "web" {
   name        = "${var.project_name}-web-sg"
   description = "Allow HTTP traffic to CloudTask"
@@ -9,6 +10,14 @@ resource "aws_security_group" "web" {
     to_port     = 80
     protocol    = "tcp"
     cidr_blocks = [var.allowed_cidr]
+  }
+
+  ingress {
+    description = "Allow CloudTask frontend"
+    from_port   = 8080
+    to_port     = 8080
+    protocol    = "tcp"
+    cidr_blocks = ["13.207.151.189/32"]
   }
 
   egress {
