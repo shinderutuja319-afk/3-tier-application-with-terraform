@@ -11,3 +11,7 @@ variable "allowed_cidr" {
   type        = string
   default     = "0.0.0.0/0"
 }
+variable "allowed_ssh_cidr" {
+  description = "Public IP allowed for SSH access"
+  type        = string
+}

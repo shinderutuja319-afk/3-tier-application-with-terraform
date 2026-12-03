@@ -19,6 +19,13 @@ resource "aws_security_group" "web" {
     protocol    = "tcp"
     cidr_blocks = ["13.207.151.189/32"]
   }
+  ingress {
+    description = "Allow SSH from my IP"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = [var.allowed_ssh_cidr]
+  }
 
   egress {
     from_port   = 0

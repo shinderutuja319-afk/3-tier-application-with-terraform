@@ -26,7 +26,9 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "${var.project_name}-public-subnet"
+    Name                              = "${var.project_name}-public-subnet"
+    "kubernetes.io/role/elb"          = "1"
+    "kubernetes.io/cluster/cloudtask" = "shared"
   }
 }
 
@@ -60,7 +62,9 @@ resource "aws_subnet" "public_2" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "${var.project_name}-public-subnet-2"
+    Name                              = "${var.project_name}-public-subnet-2"
+    "kubernetes.io/role/elb"          = "1"
+    "kubernetes.io/cluster/cloudtask" = "shared"
   }
 }
 
@@ -77,7 +81,9 @@ resource "aws_subnet" "private_1" {
   map_public_ip_on_launch = false
 
   tags = {
-    Name = "${var.project_name}-private-subnet-1"
+    Name                              = "${var.project_name}-private-subnet-1"
+    "kubernetes.io/role/internal-elb" = "1"
+    "kubernetes.io/cluster/cloudtask" = "shared"
   }
 }
 # Private Subnet 2
@@ -88,7 +94,9 @@ resource "aws_subnet" "private_2" {
   map_public_ip_on_launch = false
 
   tags = {
-    Name = "${var.project_name}-private-subnet-2"
+    Name                              = "${var.project_name}-private-subnet-2"
+    "kubernetes.io/role/internal-elb" = "1"
+    "kubernetes.io/cluster/cloudtask" = "shared"
   }
 }
 # Private Route Table

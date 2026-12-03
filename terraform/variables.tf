@@ -32,3 +32,7 @@ variable "private_subnet_2_cidr" {
 variable "availability_zone_2" {
   type = string
 }
+variable "cluster_endpoint_public_access_cidrs" {
+  description = "Public IP CIDRs allowed to access the EKS API"
+  type        = list(string)
+}
